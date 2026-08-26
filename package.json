@@ -1,6 +1,6 @@
 {
   "name": "dsh-pr-checks",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "DSH plugin (host + web client): status and progress of GitHub Actions checks of the open PRs, grouped by workspace/project, in the sidebar footer.",
   "type": "module",
   "main": "lib/index.js",
