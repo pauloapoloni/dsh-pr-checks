@@ -1,0 +1,41 @@
+{
+  "name": "dsh-pr-checks",
+  "version": "0.1.0",
+  "description": "DSH plugin (host + web client): status and progress of GitHub Actions checks of the open PRs, grouped by workspace/project, in the sidebar footer.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pauloapoloni/dsh-pr-checks.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pauloapoloni/dsh-pr-checks/issues"
+  },
+  "homepage": "https://github.com/pauloapoloni/dsh-pr-checks#readme",
+  "keywords": [
+    "dsh",
+    "plugin",
+    "sidebar",
+    "github-actions",
+    "checks"
+  ],
+  "license": "MIT"
+}
