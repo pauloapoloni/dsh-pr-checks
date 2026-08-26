@@ -1,0 +1,7 @@
+# Layer applied when a profile installs this bundle (dsh plugin add).
+- insert:
+    - id: dsh-pr-checks
+      name: dsh-pr-checks
+      config:
+        cacheMs: 10000
+        includeAllAuthors: false

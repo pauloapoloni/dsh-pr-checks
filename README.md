@@ -9,25 +9,33 @@
 
 ## Installation
 
-1. Install the package in the DSH profile (or as a git dependency):
+The package is a DSH **bundle** (manifest `dsh.bundle`): it ships its own `cordis.patch.yml` layer, so installing it also registers the plugin row. To install it in a profile:
 
-   ```bash
-   cd ~/.dsh/profiles/web
-   npm install github:pauloapoloni/dsh-pr-checks
-   ```
+```bash
+dsh plugin --profile <name> add github:pauloapoloni/dsh-pr-checks
+```
 
-2. Register the entry in the profile's `cordis.patch.yml`:
+Alternatively, install the package directly (e.g. for an existing manual setup):
 
-   ```yaml
-   - insert:
-       - id: dsh-pr-checks
-         name: dsh-pr-checks
-         config:
-           cacheMs: 10000            # response cache (ms)
-           includeAllAuthors: false  # true = all open PRs, not only yours
-   ```
+```bash
+cd ~/.dsh/profiles/web
+npm install github:pauloapoloni/dsh-pr-checks
+```
 
-3. Restart `dsh web` and reload the GUI.
+and register the entry in the profile's `cordis.patch.yml` (only needed when not using the bundle layer):
+
+```yaml
+- insert:
+    - id: dsh-pr-checks
+      name: dsh-pr-checks
+      config:
+        cacheMs: 10000            # response cache (ms)
+        includeAllAuthors: false  # true = all open PRs, not only yours
+```
+
+> If you previously added the entry manually and switch to the bundle install, remove the manual insert to avoid a duplicate row.
+
+Restart `dsh web` and reload the GUI.
 
 > Prerequisite: `gh` CLI authenticated with `repo`/`workflow` scopes.
 
