@@ -9,10 +9,12 @@
 
 ## Installation
 
-The package is a DSH **bundle** (manifest `dsh.bundle`): it ships its own `cordis.patch.yml` layer, so installing it also registers the plugin row. To install it in a profile:
+The package is a DSH **bundle** (manifest `dsh.bundle`): it ships its own `cordis.patch.yml` layer, so installing it also registers the plugin row. Published on npm as `dsh-pr-checks`. To install it in a profile:
 
 ```bash
-dsh plugin --profile <name> add github:pauloapoloni/dsh-pr-checks
+dsh plugin --profile <name> add dsh-pr-checks
+# or directly from the git repository:
+# dsh plugin --profile <name> add github:pauloapoloni/dsh-pr-checks
 ```
 
 Alternatively, install the package directly (e.g. for an existing manual setup):
